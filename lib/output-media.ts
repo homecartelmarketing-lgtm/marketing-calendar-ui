@@ -168,6 +168,7 @@ export function deriveFixtureFromForeignKeyId(foreignKeyId?: string): string | u
   if (upper.startsWith("TMEN-")) return "This Mood Every Night"
   if (upper.startsWith("OPPR-") || upper.startsWith("OPR-")) return "One Part Per Room"
   if (upper.startsWith("VST-")) return "SET"
+  if (upper.startsWith("MAV-") || upper.startsWith("RBU-") || upper.startsWith("BTR-") || upper.startsWith("LSF-")) return "SET"
   const parts = upper.split("-")
   for (const part of parts) {
     if (part === "CH") return "Chandelier"
@@ -208,6 +209,21 @@ export function getForeignKeyPrefix(
     }
     if (type.includes("virtual staging") || type.includes("vst")) {
       return `VST-REEL-${fxCode}`
+    }
+    if (type.includes("sketch") || type.includes("str")) {
+      return `STR-REEL-${fxCode}`
+    }
+    if (type.includes("multi-item") || type.includes("multi item") || type.includes("new item") || type.includes("ani")) {
+      return `ANI-REEL-${fxCode}`
+    }
+    if (type.includes("multi angle") || type.includes("multi-angle") || type.includes("mav")) {
+      return `MAV-REEL-${fxCode}`
+    }
+    if (type.includes("room build") || type.includes("rbu")) {
+      return `RBU-REEL-${fxCode}`
+    }
+    if (type.includes("blueprint") || type.includes("btr")) {
+      return `BTR-REEL-${fxCode}`
     }
     if (type.includes("one light") || type.includes("one at a time") || type.includes("oatl")) {
       return `OATL-REEL-${fxCode}`
@@ -293,6 +309,9 @@ export function getForeignKeyPrefix(
     }
     if (type.includes("showcase")) {
       return `PS-FEEDS-${fxCode}`
+    }
+    if (type.includes("lighting spec")) {
+      return `LSF-FEEDS-${fxCode}`
     }
     return `FEED-${fxCode}`
   }

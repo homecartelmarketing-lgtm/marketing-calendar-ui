@@ -94,6 +94,7 @@ export function getFinalOutputCandidates(category: string, contentType: string):
       ]
     }
     if (type.includes("product showcase") || type.includes("showcase")) return ["FEED - Product Showcase Feed"]
+    if (type.includes("lighting spec")) return ["Lighting Specs Feed", "Slide 1 Final", "Slide 2 Final"]
     if (type.includes("closeup") || type.includes("carousel")) return ["FEED - Carousel Product Closeup (3)"]
   }
 
@@ -119,6 +120,21 @@ export function getFinalOutputCandidates(category: string, contentType: string):
     }
     if (type.includes("virtual staging") || type.includes("vst")) {
       return ["Final Video", "Raw Video", "REEL - Virtual Staging", "Virtual Staging Reel"]
+    }
+    if (type.includes("sketch") || type.includes("str")) {
+      return ["Final Video", "Raw Video"]
+    }
+    if (type.includes("multi-item") || type.includes("multi item") || type.includes("new item") || type.includes("ani")) {
+      return ["Final Video", "Raw Video"]
+    }
+    if (type.includes("multi angle") || type.includes("multi-angle") || type.includes("mav")) {
+      return ["Final Video", "Raw Video"]
+    }
+    if (type.includes("room build") || type.includes("rbu")) {
+      return ["Final Video", "Raw Video"]
+    }
+    if (type.includes("blueprint") || type.includes("btr")) {
+      return ["Final Video", "Raw Video"]
     }
     if (type.includes("closeup")) return ["Final Video", "REEL - Product Closeup", "Product Closeup Reel"]
   }

@@ -148,6 +148,8 @@ function getTableIdsForPipeline(category: string, type: string, autoEnv: Record<
       ids.push(autoEnv.AIRTABLE_TABLE_ID_COLLECTION_CATEGORY_FEED || "tbl5o1j3XvUaUqmjs", "tbl0R6o61lGJmt44n")
     } else if (t.includes("1 product 3 styles") || t.includes("1 product three styles")) {
       ids.push(autoEnv.AIRTABLE_TABLE_ID_1_PRODUCT_3_STYLES_FEED, "tblrlfqBGe5EjS5PI", "tblRy52kCasisCWzd", "tbl9GIq2QeYCwMhWU")
+    } else if (t.includes("lighting spec")) {
+      ids.push(autoEnv.AIRTABLE_TABLE_ID_LIGHTING_SPECS_FEED || "tbluFa5iYycxgVkP6")
     }
   } else if (cat === "stories") {
     if (t.includes("cta")) {
@@ -235,6 +237,22 @@ function getTableIdsForPipeline(category: string, type: string, autoEnv: Record<
       ids.push(autoEnv.AIRTABLE_TABLE_ID_ONE_PART_PER_ROOM_REEL || "tbldk5nac1UeYHd77")
     } else if (t.includes("virtual staging") || t.includes("vst")) {
       ids.push(autoEnv.AIRTABLE_TABLE_ID_VIRTUAL_STAGING_REEL || "tblPYG5Ed4XURecu6")
+    } else if (t.includes("sketch")) {
+      ids.push(
+        autoEnv.AIRTABLE_TABLE_ID_CHANDELIERS_SKETCH_TO_REAL_REEL || "tblUFR6OvFQaHnG1V",
+        autoEnv.AIRTABLE_TABLE_ID_PENDANT_LIGHTS_SKETCH_TO_REAL_REEL || "tblSALsUd5MXXnkp6",
+        autoEnv.AIRTABLE_TABLE_ID_FLOOR_LAMPS_SKETCH_TO_REAL_REEL,
+        autoEnv.AIRTABLE_TABLE_ID_TABLE_LAMPS_SKETCH_TO_REAL_REEL,
+        autoEnv.AIRTABLE_TABLE_ID_CEILING_MOUNTED_SKETCH_TO_REAL_REEL
+      )
+    } else if (t.includes("multi-item") || t.includes("multi item") || t.includes("new item") || t.includes("ani")) {
+      ids.push(autoEnv.AIRTABLE_TABLE_ID_NEW_ITEM_REEL || "tblujqjYJQHUGE9iI")
+    } else if (t.includes("multi angle") || t.includes("multi-angle") || t.includes("mav")) {
+      ids.push(autoEnv.AIRTABLE_TABLE_ID_MULTI_ANGLE_VIEWS_REEL || "tblrs9MsGjuG9KVFC")
+    } else if (t.includes("room build") || t.includes("rbu")) {
+      ids.push(autoEnv.AIRTABLE_TABLE_ID_ROOM_BUILD_UP_REEL || "tblhq1rz9CVCD7yiR")
+    } else if (t.includes("blueprint") || t.includes("btr")) {
+      ids.push(autoEnv.AIRTABLE_TABLE_ID_BLUEPRINT_TO_REAL_REEL || "tblPQK7EJgL9NAddA")
     }
   }
 

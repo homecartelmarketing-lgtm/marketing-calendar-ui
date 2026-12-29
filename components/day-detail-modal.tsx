@@ -10,6 +10,7 @@ import {
   type ContentEntry,
   type ContentType,
 } from "@/lib/content"
+import { RunBatchButton, RunSlotButton } from "@/components/run-slot-button"
 import { ContentPreviewModal, type PreviewItem } from "@/components/content-preview-modal"
 import { deriveFixtureFromForeignKeyId } from "@/lib/output-media"
 import type { OutputItem } from "@/app/api/content-outputs/route"
@@ -57,6 +58,10 @@ export function isNonFixtureIdea(idea?: string, category?: string): boolean {
   if (norm.includes("this mood every night") || norm.includes("tmen")) return true
   if (norm.includes("one part per room") || norm.includes("oppr")) return true
   if (norm.includes("one light") || norm.includes("one at a time") || norm.includes("oatl")) return true
+  if (norm.includes("multi angle") || norm.includes("multi-angle") || norm.includes("mav")) return true
+  if (norm.includes("room build") || norm.includes("rbu")) return true
+  if (norm.includes("blueprint") || norm.includes("btr")) return true
+  if (norm.includes("lighting spec") || norm.includes("lsf")) return true
   return false
 }
 
@@ -532,17 +537,32 @@ export function DayDetailModal({
         className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl bg-black p-3 shadow-2xl sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mb-4 flex items-center justify-between">
-          <button
-            type="button"
-            onClick={refreshOutputs}
-            disabled={refreshing}
-            title="Refresh and sync latest Airtable records"
-            className="flex items-center gap-1.5 rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-80 disabled:opacity-50"
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`} />
-            <span>{refreshing ? "Syncing Airtable..." : "Refresh Airtable"}</span>
-          </button>
+        <div className="mb-4 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={refreshOutputs}
+              disabled={refreshing}
+              title="Refresh and sync latest Airtable records"
+              className="flex items-center gap-1.5 rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-80 disabled:opacity-50"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`} />
+              <span>{refreshing ? "Syncing Airtable..." : "Refresh Airtable"}</span>
+            </button>
+            <RunBatchButton
+              slots={rows
+                .filter((r) => r.entry && isRealIdea(r.entry.idea))
+                .map((r) => {
+                  const e = r.entry!
+                  const isNonFx = isNonFixtureIdea(e.idea, r.type)
+                  const selFx = selections[r.key]?.fixture ?? e.fixture
+                  return { date: iso, category: r.type, idea: e.idea, fixture: isNonFx ? undefined : selFx }
+                })}
+              label="Run Day"
+              confirmMessage={`Enqueue all runnable slots for ${formatLongDate(iso)}? This spends AI credits.`}
+              className="flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-300 transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
+            />
+          </div>
 
           <button
             type="button"
@@ -846,7 +866,8 @@ function ContentRow({
   })
 
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-[2fr_1fr_1.3fr_1.3fr]">
+    <div className="flex flex-col items-stretch gap-2 sm:flex-row">
+    <div className="grid min-w-0 flex-1 grid-cols-2 gap-2 sm:grid-cols-[2fr_1fr_1.3fr_1.3fr]">
       <button
         type="button"
         onClick={() => onOpenPreview(row.key)}
@@ -911,6 +932,10 @@ function ContentRow({
           />
         </>
       )}
+    </div>
+    <RunSlotButton
+      slot={{ date: iso, category: row.type, idea: entry.idea, fixture: isNonFixture ? undefined : fixture }}
+    />
     </div>
   )
 }
