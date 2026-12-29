@@ -7,6 +7,7 @@ import { CalendarGrid } from "@/components/calendar-grid"
 import { CalendarLegend } from "@/components/calendar-legend"
 import { DayDetailModal } from "@/components/day-detail-modal"
 import { ScheduledPostsModal } from "@/components/scheduled-posts-modal"
+import { RunBatchButton, type RunSlot } from "@/components/run-slot-button"
 import { UniversalContentGallery } from "@/components/universal-content-gallery"
 import { type ActiveContent } from "@/components/calendar-nav"
 import { MONTH_NAMES } from "@/lib/calendar-data"
@@ -126,6 +127,20 @@ export function ContentCalendar() {
     () => buildMonthCells(current.year, current.month, dayMap),
     [current, dayMap],
   )
+
+  const monthTodoSlots = useMemo<RunSlot[]>(() => {
+    const prefix = `${current.year}-${String(current.month + 1).padStart(2, "0")}-`
+    const out: RunSlot[] = []
+    for (const [iso, entries] of Object.entries(dayMap)) {
+      if (!iso.startsWith(prefix)) continue
+      for (const e of entries) {
+        if ((e.status || "").trim().toUpperCase() === "TO DO" && e.idea.trim().toUpperCase() !== "NONE") {
+          out.push({ date: iso, category: e.type, idea: e.idea, fixture: e.fixture })
+        }
+      }
+    }
+    return out
+  }, [current, dayMap])
 
   function shiftMonth(delta: number) {
     setCurrent((prev) => {
@@ -282,6 +297,11 @@ export function ContentCalendar() {
                     {activeScheduledCount}
                   </span>
                 </button>
+                <RunBatchButton
+                  slots={monthTodoSlots}
+                  label={`Run Month TO DO (${monthTodoSlots.length})`}
+                  confirmMessage={`Enqueue ${monthTodoSlots.length} TO DO slots for ${MONTH_NAMES[current.month]} ${current.year}? Skipped/manual items will be ignored automatically. This spends AI credits.`}
+                />
               </div>
 
               {/* Month Switcher */}

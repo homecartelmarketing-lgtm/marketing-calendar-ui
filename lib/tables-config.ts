@@ -155,6 +155,9 @@ export function getAllConfiguredTables(): TableTarget[] {
     // Product Showcase Feed
     { tableId: env.AIRTABLE_TABLE_ID_PRODUCT_SHOWCASE_TABLE_LAMP || "tbln0MNBaVVrZ0wrF", category: "Feeds", idea: "Product Showcase", fixtureType: "Table Lamp" },
 
+    // Lighting Specs Feed
+    { tableId: env.AIRTABLE_TABLE_ID_LIGHTING_SPECS_FEED || "tbluFa5iYycxgVkP6", category: "Feeds", idea: "Lighting Specs", fixtureType: "SET" },
+
     // --- REELS ---
     // 1 Product, 3 Styles Reel
     { tableId: env.AIRTABLE_TABLE_ID_CHANDELIER_ONE_PRODUCT_THREE_STYLES_REEL || "tbl6ls4AWcEcynBpZ", category: "Reels", idea: "1 Product, 3 Styles", fixtureType: "Chandelier" },
@@ -227,6 +230,22 @@ export function getAllConfiguredTables(): TableTarget[] {
       idea: "Virtual Staging",
       fixtureType: "SET",
     },
+
+    // Sketch to Real Reel
+    { tableId: env.AIRTABLE_TABLE_ID_CHANDELIERS_SKETCH_TO_REAL_REEL || "tblUFR6OvFQaHnG1V", category: "Reels", idea: "Sketch to Real", fixtureType: "Chandelier" },
+    { tableId: env.AIRTABLE_TABLE_ID_PENDANT_LIGHTS_SKETCH_TO_REAL_REEL || "tblSALsUd5MXXnkp6", category: "Reels", idea: "Sketch to Real", fixtureType: "Pendant Light" },
+
+    // Multi-Item Reel
+    { tableId: env.AIRTABLE_TABLE_ID_NEW_ITEM_REEL || "tblujqjYJQHUGE9iI", category: "Reels", idea: "Multi-Item" },
+
+    // Multi Angle Views Reel
+    { tableId: env.AIRTABLE_TABLE_ID_MULTI_ANGLE_VIEWS_REEL || "tblrs9MsGjuG9KVFC", category: "Reels", idea: "Multi Angle Views", fixtureType: "SET" },
+
+    // Room Build-Up Reel
+    { tableId: env.AIRTABLE_TABLE_ID_ROOM_BUILD_UP_REEL || "tblhq1rz9CVCD7yiR", category: "Reels", idea: "Room Build-Up", fixtureType: "SET" },
+
+    // Blueprint to Real Reel
+    { tableId: env.AIRTABLE_TABLE_ID_BLUEPRINT_TO_REAL_REEL || "tblPQK7EJgL9NAddA", category: "Reels", idea: "Blueprint to Real", fixtureType: "SET" },
   ]
 
   // Filter out any entries that do not have a valid tableId starting with 'tbl'
