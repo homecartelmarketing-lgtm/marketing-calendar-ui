@@ -131,7 +131,7 @@ export function extractOutputMedia(fields: Record<string, unknown>, category: st
       read("Closeup Converted")[0]
 
     if (mb1Converted && blendedTagged && closeup) {
-      selected = [mb1Converted, blendedTagged, closeup]
+      selected = [blendedTagged, mb1Converted, closeup]
     }
   } else {
     for (const candidate of getFinalOutputCandidates(category, idea)) {
