@@ -122,7 +122,7 @@ describe("scheduler final media selection", () => {
       ).slides
     ).toEqual([])
   })
-  it("extracts Moodboard #1 feed slides as 3-photo carousel (Moodboard Converted, Blended Image with Name text, Closeup Photo)", () => {
+  it("extracts Moodboard #1 feed slides as 3-photo carousel (Blended Image with Name text, Moodboard Converted, Closeup Photo)", () => {
     expect(
       extractMediaFromRecord(
         {
@@ -134,8 +134,8 @@ describe("scheduler final media selection", () => {
         "Moodboard #1"
       ).slides
     ).toEqual([
-      "https://media.example/mb-converted.jpg",
       "https://media.example/blended-named.jpg",
+      "https://media.example/mb-converted.jpg",
       "https://media.example/closeup.jpg",
     ])
 
@@ -152,8 +152,8 @@ describe("scheduler final media selection", () => {
         "Moodboard #1"
       ).slides
     ).toEqual([
-      "https://media.example/mb-converted.jpg",
       "https://media.example/tagged.jpg",
+      "https://media.example/mb-converted.jpg",
       "https://media.example/closeup.jpg",
     ])
 
@@ -169,8 +169,8 @@ describe("scheduler final media selection", () => {
         "Moodboard #1"
       ).slides
     ).toEqual([
-      "https://media.example/alias-mb.jpg",
       "https://media.example/alias-blended.jpg",
+      "https://media.example/alias-mb.jpg",
       "https://media.example/alias-closeup.jpg",
     ])
 
